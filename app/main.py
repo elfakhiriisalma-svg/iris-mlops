@@ -31,8 +31,33 @@ def get_model():
     return joblib.load("model.joblib")
 
 
-def broken_helper():
-    return get_model(1)
+def describe_flower(petal_length: float, petal_width: float) -> str:
+    """Fonction non testee : ajoutee pour faire echouer le Quality Gate."""
+    area = petal_length * petal_width
+    ratio = petal_length / petal_width if petal_width else 0.0
+    if area < 0.5:
+        size = "tres petite"
+    elif area < 2:
+        size = "petite"
+    elif area < 5:
+        size = "moyenne"
+    elif area < 10:
+        size = "grande"
+    else:
+        size = "tres grande"
+    if ratio < 2:
+        shape = "large"
+    elif ratio < 4:
+        shape = "equilibree"
+    else:
+        shape = "allongee"
+    label = f"Fleur {size}, forme {shape}"
+    details = []
+    details.append(f"surface={area:.2f}")
+    details.append(f"ratio={ratio:.2f}")
+    if size == "tres grande" and shape == "allongee":
+        details.append("profil atypique")
+    return label + " (" + ", ".join(details) + ")"
 
 
 @app.get("/")
