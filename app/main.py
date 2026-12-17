@@ -1,4 +1,3 @@
-import os
 from functools import lru_cache
 
 import joblib
@@ -34,7 +33,7 @@ def get_model():
 
 @app.get("/")
 def home():
-    return {"message": "Iris API"}
+    return {'message': 'Iris API'}
 
 
 @app.get("/health")
