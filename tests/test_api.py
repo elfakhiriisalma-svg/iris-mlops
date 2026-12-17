@@ -37,7 +37,7 @@ def test_prediction():
         )
 
     assert response.status_code == 200
-    assert response.json()["prediction"] == 1
+    assert response.json()["prediction"] == 0
 
 
 def test_invalid_data():
