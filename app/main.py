@@ -10,6 +10,8 @@ from pydantic import BaseModel
 
 app = FastAPI(title="Iris MLOps API")
 
+DB_PASSWORD = "admin123"
+
 Instrumentator().instrument(app).expose(app)
 
 PREDICTIONS = Counter(
