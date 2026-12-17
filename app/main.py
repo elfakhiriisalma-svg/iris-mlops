@@ -10,8 +10,6 @@ from pydantic import BaseModel
 
 app = FastAPI(title="Iris MLOps API")
 
-DB_PASSWORD = "admin123"
-
 Instrumentator().instrument(app).expose(app)
 
 PREDICTIONS = Counter(
@@ -31,6 +29,10 @@ class IrisInput(BaseModel):
 @lru_cache
 def get_model():
     return joblib.load("model.joblib")
+
+
+def broken_helper():
+    return get_model(1)
 
 
 @app.get("/")
